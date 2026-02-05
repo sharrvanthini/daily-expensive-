@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Daily Expense Tracker</title>
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            width: 420px;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            background: linear-gradient(to right, #ff512f, #dd2476);
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #764ba2;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(to right, #36d1dc, #5b86e5);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 10px;
+        }
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to right, #fdfbfb, #ebedee);
+            padding: 8px;
+            margin-bottom: 6px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .delete {
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            color: white;
+            border: none;
+            padding: 5px 8px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .total {
+            margin-top: 12px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #764ba2;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Daily Expense Tracker</h2>
+
+    <input type="text" id="expenseName" placeholder="Expense Name">
+    <input type="number" id="expenseAmount" placeholder="Amount ₹">
+
+    <select id="expenseCategory">
+        <option value="">Select Category</option>
+        <option>Food</option>
+        <option>Travel</option>
+        <option>Shopping</option>
+        <option>Bills</option>
+        <option>Other</option>
+    </select>
+
+    <button onclick="addExpense()">➕ Add Expense</button>
+
+    <ul id="expenseList"></ul>
+
+    <div class="total">
+        Total: ₹ <span id="total">0</span>
+    </div>
+</div>
+
+<script>
+    let totalAmount = 0;
+
+    function addExpense() {
+        const name = document.getElementById("expenseName").value;
+        const amount = document.getElementById("expenseAmount").value;
+        const category = document.getElementById("expenseCategory").value;
+
+        if (name === "" || amount === "" || category === "") {
+            alert("Please fill all fields");
+            return;
+        }
+
+        const li = document.createElement("li");
+        li.innerHTML = `
+            ${name} (${category}) - ₹${amount}
+            <button class="delete" onclick="deleteExpense(this, ${amount})">✖</button>
+        `;
+
+        document.getElementById("expenseList").appendChild(li);
+
+        totalAmount += parseFloat(amount);
+        document.getElementById("total").innerText = totalAmount;
+
+        document.getElementById("expenseName").value = "";
+        document.getElementById("expenseAmount").value = "";
+        document.getElementById("expenseCategory").value = "";
+    }
+
+    function deleteExpense(btn, amount) {
+        btn.parentElement.remove();
+        totalAmount -= parseFloat(amount);
+        document.getElementById("total").innerText = totalAmount;
+    }
+</script>
+
+</body>
+</html>
